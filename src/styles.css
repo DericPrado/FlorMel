@@ -1,0 +1,114 @@
+:root {
+    --color-pink: #f4c2d0;
+    --color-pink-hover: #e8a8ba;
+    --color-pink-soft: #fdeef3;
+    --color-bg: #fbf7f2;
+    --color-surface: #ffffff;
+    --color-sage: #d5e3d7;
+    --color-sage-soft: #eef4ef;
+    --color-honey: #f2dca2;
+    --color-honey-soft: #fbf4df;
+
+    --color-text: #4d3d37;
+    --color-text-muted: #735e56;
+    --color-border: #eddde2;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+
+    --container-max: 1140px;
+    --header-height: 82px;
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-pill: 999px;
+    --shadow-soft: 0 14px 32px rgba(77, 61, 55, 0.07);
+    --transition: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(100% - 2rem, var(--container-max));
+    margin-inline: auto;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.94rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn--primary {
+    background-color: var(--color-pink);
+    color: var(--color-text);
+    border-color: var(--color-pink);
+    box-shadow: 0 8px 20px rgba(232, 168, 186, 0.35);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-pink-hover);
+    border-color: var(--color-pink-hover);
+    transform: translateY(-2px);
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--color-text);
+    border-color: var(--color-pink-hover);
+}
+
+.btn--outline:hover {
+    background-color: var(--color-pink-soft);
+    transform: translateY(-2px);
+}
+
+.section-eyebrow {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-pink-soft);
+    border: 1px solid var(--color-pink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+    margin-bottom: 0.9rem;
+}

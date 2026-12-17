@@ -1,0 +1,28 @@
+<div class="bees-layer" aria-hidden="true">
+    @for (abelha of abelhas; track abelha.id) {
+    <div class="bee" [class]="abelha.classe">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Asas -->
+            <ellipse class="bee__wing bee__wing--back" cx="28" cy="14" rx="8" ry="11" transform="rotate(-18 28 14)"
+                fill="#FDEEF3" stroke="#4D3D37" stroke-width="2" />
+            <ellipse class="bee__wing bee__wing--front" cx="37" cy="15" rx="7.5" ry="10" transform="rotate(15 37 15)"
+                fill="#FFFFFF" stroke="#4D3D37" stroke-width="2" />
+
+            <!-- Corpo -->
+            <ellipse cx="32" cy="28" rx="15" ry="10" fill="#F2DCA2" stroke="#4D3D37" stroke-width="2.2" />
+
+            <!-- Listras -->
+            <path d="M27 18.8C25.5 23 25.5 33 27 37.2" stroke="#4D3D37" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M35 18.4C33.5 23 33.5 33 35 37.6" stroke="#4D3D37" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Ferrão delicado -->
+            <path d="M17 28L12.5 29.5L17 31" fill="#4D3D37" />
+
+            <!-- Olhinho e antenas -->
+            <circle cx="42" cy="26.5" r="1.6" fill="#4D3D37" />
+            <path d="M44 21C46.5 17 49 16 51 17" stroke="#4D3D37" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M46 23C49 20.5 52 20.5 53.5 22" stroke="#4D3D37" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+    </div>
+    }
+</div>
