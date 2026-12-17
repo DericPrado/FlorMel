@@ -1,1 +1,33 @@
-<p>cardapio works!</p>
+<section id="cardapio" class="cardapio" aria-labelledby="cardapio-heading">
+    <div class="cardapio__grid">
+        @for (doce of info.docinhos; track doce.id) {
+        <article class="doce-card">
+            <div class="doce-card__media">
+                @if (!fotosComErro()[doce.id]) {
+                <img [ngSrc]="doce.fotoUrl" [alt]="'Foto de ' + doce.nome + ' artesanal da Flor de Mel'" fill loading="lazy"
+                    (error)="marcarFotoErro(doce.id)" />
+                } @else {
+                <div class="doce-card__placeholder" aria-hidden="true">
+                    <span>✿</span>
+                    <small>Foto em breve</small>
+                </div>
+                }
+
+                @if (doce.destaque) {
+                <span class="doce-card__badge">{{ doce.destaque }}</span>
+                }
+            </div>
+
+            <div class="doce-card__body">
+                <span class="doce-card__status">Disponível sob encomenda</span>
+                <h3 class="doce-card__title">{{ doce.nome }}</h3>
+                <p class="doce-card__desc">{{ doce.descricao }}</p>
+
+                <a href="#como-encomendar" class="doce-card__action">
+                    Escolher data e encomendar →
+                </a>
+            </div>
+        </article>
+        }
+    </div>
+</section>

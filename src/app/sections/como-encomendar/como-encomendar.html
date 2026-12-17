@@ -1,1 +1,129 @@
-<p>como-encomendar works!</p>
+<section id="como-encomendar" class="encomenda" aria-labelledby="encomenda-heading">
+    <div class="container encomenda__grid">
+        <div class="encomenda__info">
+            <span class="section-eyebrow">Pedidos sob Encomenda</span>
+            <h2 id="encomenda-heading" class="encomenda__title">Como fazer sua encomenda</h2>
+            <p class="encomenda__subtitle">
+                Para garantir ingredientes frescos e acabamento artesanal, todos os pedidos são agendados com no mínimo
+                <strong>{{ info.antecedenciaMinimaDias }} dias de antecedência</strong>.
+            </p>
+
+            <ol class="encomenda__steps">
+                <li>
+                    <span class="encomenda__step-num">1</span>
+                    <div>
+                        <h3>Escolha a data do evento</h3>
+                        <p>Selecione no calendário uma data disponível a partir de {{ minDateFormatada }}.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="encomenda__step-num">2</span>
+                    <div>
+                        <h3>Selecione seus sabores e quantidades</h3>
+                        <p>Marque os docinhos desejados e informe a quantidade de cada sabor.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="encomenda__step-num">3</span>
+                    <div>
+                        <h3>Finalize pelo WhatsApp</h3>
+                        <p>A mensagem já vai preenchida com a data e os sabores escolhidos para agilizar o atendimento.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+
+        <div class="encomenda__card">
+            <div class="encomenda__rule">
+                <strong>Atenção ao prazo:</strong> encomendas liberadas a partir de
+                <span>{{ minDateFormatada }}</span> (mínimo de {{ info.antecedenciaMinimaDias }} dias).
+            </div>
+
+            <div class="encomenda__field">
+                <label for="data-encomenda">Para qual data você precisa dos docinhos?</label>
+                <input id="data-encomenda" type="date" [min]="minDate" [value]="dataEscolhida()"
+                    (input)="onDataChange($event)" />
+                @if (!dataValida()) {
+                <span class="encomenda__error">
+                    Escolha uma data igual ou posterior a {{ minDateFormatada }} (mínimo de {{
+                    info.antecedenciaMinimaDias }} dias de antecedência).
+                </span>
+                }
+            </div>
+
+            <div class="encomenda__field">
+                <span class="encomenda__label">Sabores de interesse (opcional)</span>
+                <div class="encomenda__chips" role="group" aria-label="Selecionar sabores de docinhos">
+                    @for (doce of info.docinhos; track doce.id) {
+                    <button type="button" class="encomenda__chip"
+                        [class.encomenda__chip--active]="isSaborSelecionado(doce.nome)"
+                        (click)="toggleSabor(doce.nome)">
+                        {{ doce.nome }}
+                    </button>
+                    }
+                </div>
+            </div>
+
+            @if (saboresSelecionados().length > 0) {
+            <div class="encomenda__field">
+                <span class="encomenda__label">
+                    Quantidade desejada @if (saboresSelecionados().length > 1) { por sabor }
+                </span>
+
+                <div class="encomenda__quantities">
+                    @for (sabor of saboresSelecionados(); track sabor; let i = $index) {
+                    <div class="encomenda__qty-item">
+                        <label [for]="'qtd-sabor-' + i" class="encomenda__qty-name">
+                            {{ sabor }}
+                        </label>
+
+                        <div class="encomenda__qty-input-group">
+                            <input [id]="'qtd-sabor-' + i" type="number" min="1" step="1" inputmode="numeric"
+                                placeholder="Ex: 50" [value]="getQuantidade(sabor)"
+                                (input)="onQuantidadeChange(sabor, $event)" />
+                            <span class="encomenda__qty-unit">un.</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                @if (saboresSelecionados().length > 1 && totalDocinhos() > 0) {
+                <div class="encomenda__total">
+                    <span>Total estimado:</span>
+                    <strong>{{ totalDocinhos() }} docinhos</strong>
+                </div>
+                }
+            </div>
+            }
+
+            <div class="encomenda__preview">
+                <span class="encomenda__preview-label">Mensagem que será enviada no WhatsApp:</span>
+                <p class="encomenda__preview-text">“{{ mensagemWhatsApp() }}”</p>
+            </div>
+
+            @if (whatsappUrl(); as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer" class="btn btn--primary encomenda__btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.79 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4" />
+                </svg>
+                <span>Enviar Encomenda pelo WhatsApp</span>
+            </a>
+            } @else {
+            <button type="button" class="btn btn--primary encomenda__btn encomenda__btn--disabled" disabled>
+                @if (!dataValida()) {
+                Selecione uma data válida
+                } @else {
+                WhatsApp em breve
+                }
+            </button>
+            @if (dataValida()) {
+            <p class="encomenda__hint">
+                Preencha <code>whatsappNumero</code> em <code>confeitaria.data.ts</code> para ativar o envio.
+            </p>
+            }
+            }
+        </div>
+    </div>
+</section>

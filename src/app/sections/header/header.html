@@ -1,8 +1,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="#inicio" class="header__brand" (click)="closeMenu()">
-            <img src="/images/flor-de-mel-logo.jpg" alt="Logo Flor de Mel" class="header__logo" width="48"
-                height="48" />
+            <img src="/images/logo.jpg" alt="Logo Flor de Mel" class="header__logo" width="48" height="48" />
             <div class="header__brand-text">
                 <span class="header__name">{{ info.nome }}</span>
                 <span class="header__tag">Confeitaria Artesanal</span>
@@ -17,19 +16,12 @@
         </button>
 
         <nav class="header__nav" [class.header__nav--open]="menuOpen()" aria-label="Navegação principal">
+            <a href="#inicio" (click)="closeMenu()">Início</a>
             <a href="#cardapio" (click)="closeMenu()">Cardápio</a>
-            <a href="#como-encomendar" (click)="closeMenu()">Como Encomendar</a>
             <a href="#sobre" (click)="closeMenu()">Sobre</a>
-
-            @if (whatsappUrl) {
-            <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn--primary header__cta">
-                Fazer Encomenda
-            </a>
-            } @else {
             <a href="#como-encomendar" class="btn btn--primary header__cta" (click)="closeMenu()">
-                Fazer Encomenda
+                Fazer encomenda
             </a>
-            }
         </nav>
     </div>
 </header>

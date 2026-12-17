@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { CONFEITARIA_INFO, getWhatsAppUrl } from '../../core/data/confeitaria.data';
+import { CONFEITARIA_INFO } from '../../core/data/confeitaria.data';
 
 @Component({
   selector: 'app-header',
@@ -8,7 +8,6 @@ import { CONFEITARIA_INFO, getWhatsAppUrl } from '../../core/data/confeitaria.da
 })
 export class Header {
   protected readonly info = CONFEITARIA_INFO;
-  protected readonly whatsappUrl = getWhatsAppUrl();
   protected readonly menuOpen = signal(false);
 
   protected toggleMenu(): void {

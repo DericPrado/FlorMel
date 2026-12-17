@@ -1,1 +1,56 @@
-<p>sobre works!</p>
+<section id="sobre" class="sobre" aria-labelledby="sobre-heading">
+    <div class="container sobre__grid">
+        <div class="sobre__media">
+            <div class="sobre__frame">
+                @if (!fotoIndisponivel()) {
+                <img [ngSrc]="info.fundadora.fotoUrl"
+                    [alt]="info.fundadora.nome + ' — ' + info.fundadora.cargo + ' da Flor de Mel'" width="440"
+                    height="540" (error)="onFotoErro()" />
+                } @else {
+                <div class="sobre__placeholder" role="img"
+                    aria-label="Espaço reservado para foto da Michele Rosa Prado">
+                    <span class="sobre__placeholder-icon" aria-hidden="true">✿</span>
+                    <p class="sobre__placeholder-name">{{ info.fundadora.nome }}</p>
+                    <p class="sobre__placeholder-hint">
+                        Adicione a foto profissional em<br />
+                        <code>public/images/michele-prado.jpg</code>
+                    </p>
+                </div>
+                }
+            </div>
+
+            <div class="sobre__caption">
+                <strong>{{ info.fundadora.nome }}</strong>
+                <span>{{ info.fundadora.cargo }}</span>
+            </div>
+        </div>
+
+        <div class="sobre__content">
+            <span class="section-eyebrow">Quem faz a Flor de Mel</span>
+            <h2 id="sobre-heading" class="sobre__title">
+                Adoçando histórias com carinho e delicadeza
+            </h2>
+
+            <p class="sobre__text">
+                {{ info.fundadora.bioCurta }}
+            </p>
+
+            <p class="sobre__text">
+                Cada encomenda é pensada como um presente: da escolha dos ingredientes ao acabamento final, tudo é
+                preparado com atenção para transformar momentos simples e festas especiais em lembranças doces.
+            </p>
+
+            <ul class="sobre__valores">
+                @for (valor of valores; track valor.titulo) {
+                <li class="sobre__valor">
+                    <span class="sobre__valor-dot" aria-hidden="true"></span>
+                    <div>
+                        <h3>{{ valor.titulo }}</h3>
+                        <p>{{ valor.texto }}</p>
+                    </div>
+                </li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>

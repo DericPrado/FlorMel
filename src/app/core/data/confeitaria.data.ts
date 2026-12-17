@@ -2,6 +2,7 @@ export interface Docinho {
     id: string;
     nome: string;
     descricao: string;
+    fotoUrl: string;
     destaque?: string;
 }
 
@@ -17,6 +18,7 @@ export const CONFEITARIA_INFO = {
     slogan: 'Docinhos artesanais feitos com carinho para adoçar seus momentos.',
     subtitulo:
         'Produção artesanal sob encomenda em pequenos lotes, com ingredientes selecionados e entrega combinada pelo WhatsApp.',
+    antecedenciaMinimaDias: 7,
     fundadora: {
         nome: 'Michele Rosa Prado',
         cargo: 'Confeiteira & Fundadora',
@@ -24,7 +26,6 @@ export const CONFEITARIA_INFO = {
         bioCurta:
             'Apaixonada pela confeitaria artesanal, Michele iniciou a Flor de Mel com o propósito de levar docinhos clássicos feitos com calma, ingredientes de qualidade e aquele sabor de afeto para cada celebração.',
     },
-
     contato: {
         whatsappNumero: '', // Ex: '5534999999999' (somente dígitos)
         whatsappMensagem: 'Olá! Vim pelo site da Flor de Mel e gostaria de fazer uma encomenda de docinhos.',
@@ -36,33 +37,39 @@ export const CONFEITARIA_INFO = {
             id: 'brigadeiro-tradicional',
             nome: 'Brigadeiro Tradicional',
             descricao: 'Cremoso, ponto macio e envolvido em granulado selecionado.',
+            fotoUrl: '/images/docinhos/brigadeiro.jpg',
             destaque: 'Clássico',
         },
         {
             id: 'beijinho',
             nome: 'Beijinho',
             descricao: 'Massa suave de leite condensado com coco ralado delicado.',
+            fotoUrl: '/images/docinhos/beijinho.jpg',
             destaque: 'Favorito',
         },
         {
             id: 'olho-de-sogra',
             nome: 'Olho de Sogra',
             descricao: 'O equilíbrio doce entre o beijinho macio e a ameixa seca.',
+            fotoUrl: '/images/docinhos/olho-de-sogra.jpg',
         },
         {
             id: 'ninho',
             nome: 'Brigadeiro de Leite Ninho',
             descricao: 'Sabor delicado e textura aveludada, finalizado no leite em pó.',
+            fotoUrl: '/images/docinhos/ninho.jpg',
         },
         {
             id: 'casadinho',
             nome: 'Casadinho',
             descricao: 'Meio chocolate, meio leite condensado branco na mesma mordida.',
+            fotoUrl: '/images/docinhos/casadinho.jpg',
         },
         {
             id: 'bicho-de-pe',
             nome: 'Bicho de Pé',
             descricao: 'Docinho rosa pastel com gostinho nostálgico de morango.',
+            fotoUrl: '/images/docinhos/bicho-de-pe.jpg',
             destaque: 'Especial',
         },
     ] as Docinho[],
