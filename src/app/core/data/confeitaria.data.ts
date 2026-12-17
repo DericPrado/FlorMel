@@ -10,8 +10,10 @@ export interface ProdutoEmBreve {
     id: string;
     titulo: string;
     resumo: string;
+    fotoUrl: string;
     previsao: string;
 }
+
 
 export const CONFEITARIA_INFO = {
     nome: 'Flor de Mel',
@@ -37,7 +39,7 @@ export const CONFEITARIA_INFO = {
             id: 'brigadeiro-tradicional',
             nome: 'Brigadeiro Tradicional',
             descricao: 'Cremoso, ponto macio e envolvido em granulado selecionado.',
-            fotoUrl: '/images/docinhos/brigadeiro.jpg',
+            fotoUrl: '/images/docinhos/Brigadeiro chocolate branco e preto.jpg',
             destaque: 'Clássico',
         },
         {
@@ -75,27 +77,52 @@ export const CONFEITARIA_INFO = {
     ] as Docinho[],
     emBreve: [
         {
-            id: 'bolos',
-            titulo: 'Bolos Caseiros & Festivos',
-            resumo: 'Massas fofinhas e recheios artesanais para comemorações.',
+            id: 'bolo-brigadeiro-coco',
+            titulo: 'Bolo Brigadeiro com Coco',
+            resumo: 'Massa fofinha combinando a cremosidade do brigadeiro com a leveza do coco.',
+            fotoUrl: '/images/em-breve/Bolo Brigadeiro com Coco.jpg',
             previsao: 'Em breve',
         },
         {
-            id: 'tortas-taca',
-            titulo: 'Sobremesas na Taça',
-            resumo: 'Camadas cremosas pensadas para compartilhar em família.',
+            id: 'bolos-tematicos',
+            titulo: 'Bolos Temáticos',
+            resumo: 'Bolos personalizados com acabamento artesanal para deixar sua festa inesquecível.',
+            fotoUrl: '/images/em-breve/Bolo de Churrasco.jpg',
             previsao: 'Em breve',
         },
         {
-            id: 'kits-presente',
-            titulo: 'Caixas Presenteáveis',
-            resumo: 'Kits sazonais e lembrancinhas delicadas para datas especiais.',
+            id: 'bolo-merengue',
+            titulo: 'Bolo Merengue',
+            resumo: 'Massa leve com creme aveludado e cobertura delicada de merengue artesanal.',
+            fotoUrl: '/images/em-breve/Bolo Merengue.jpg',
+            previsao: 'Em breve',
+        },
+        {
+            id: 'pudim',
+            titulo: 'Pudim',
+            resumo: 'Textura lisa e cremosa, banhada em calda de caramelo dourada feita no ponto certo.',
+            fotoUrl: '/images/em-breve/Pudim.jpg',
+            previsao: 'Em breve',
+        },
+        {
+            id: 'torta-de-limao',
+            titulo: 'Torta de Limão',
+            resumo: 'Base crocante, recheio cítrico bem cremoso e cobertura leve para qualquer ocasião.',
+            fotoUrl: '/images/em-breve/Torta de Limao.jpg',
+            previsao: 'Em breve',
+        },
+        {
+            id: 'copo-felicidade',
+            titulo: 'Copo da Felicidade',
+            resumo: 'Camadas generosas de cremes, chocolates e complementos para saborear de colher.',
+            fotoUrl: '/images/em-breve/falta.jpg',
             previsao: 'Em breve',
         },
         {
             id: 'doces-finos',
             titulo: 'Linha de Doces Finos',
-            resumo: 'Novos formatos e recheios especiais para mesas de eventos.',
+            resumo: 'Sabores sofisticados e acabamento delicado para encantar mesas de eventos.',
+            fotoUrl: '/images/em-breve/falta.jpg',
             previsao: 'Em breve',
         },
     ] as ProdutoEmBreve[],

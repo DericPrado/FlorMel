@@ -4,8 +4,8 @@
         <article class="doce-card">
             <div class="doce-card__media">
                 @if (!fotosComErro()[doce.id]) {
-                <img [ngSrc]="doce.fotoUrl" [alt]="'Foto de ' + doce.nome + ' artesanal da Flor de Mel'" fill loading="lazy"
-                    (error)="marcarFotoErro(doce.id)" />
+                <img [ngSrc]="doce.fotoUrl" [alt]="'Foto de ' + doce.nome + ' artesanal da Flor de Mel'" fill
+                    loading="lazy" (error)="marcarFotoErro(doce.id)" />
                 } @else {
                 <div class="doce-card__placeholder" aria-hidden="true">
                     <span>✿</span>
@@ -30,4 +30,53 @@
         </article>
         }
     </div>
+    <div class="embreve" aria-labelledby="embreve-heading">
+        <div class="embreve__header">
+            <span class="embreve__pill">Novidades no forno</span>
+            <h3 id="embreve-heading" class="embreve__title">Disponível em breve</h3>
+            <p class="embreve__subtitle">
+                Estamos testando novas receitas artesanais para ampliar o cardápio da Flor de Mel. Em breve, liberados
+                para encomenda!
+            </p>
+        </div>
+
+        <div class="embreve__grid">
+            @for (item of info.emBreve; track item.id) {
+            <article class="locked-card" [attr.aria-label]="item.titulo + ' — disponível em breve'">
+                <div class="locked-card__media">
+                    @if (!fotosComErro()['embreve-' + item.id]) {
+                    <img [ngSrc]="item.fotoUrl" [alt]="item.titulo + ' — novidade em breve na Flor de Mel'" fill
+                        class="locked-card__img" (error)="marcarFotoErro('embreve-' + item.id)" />
+                    } @else {
+                    <div class="locked-card__placeholder" aria-hidden="true"></div>
+                    }
+
+                    <div class="locked-card__overlay">
+                        <div class="locked-card__lock" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="11" width="16" height="10" rx="3" />
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                                <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <span class="locked-card__tag">{{ item.previsao }}</span>
+                    </div>
+                </div>
+
+                <div class="locked-card__body">
+                    <h4 class="locked-card__title">{{ item.titulo }}</h4>
+                    <p class="locked-card__desc">{{ item.resumo }}</p>
+
+                    <div class="locked-card__footer">
+                        <span class="locked-card__dot" aria-hidden="true"></span>
+                        <span>Em preparação</span>
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+    </div>
+
+
 </section>
