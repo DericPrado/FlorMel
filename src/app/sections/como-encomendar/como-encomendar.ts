@@ -89,7 +89,7 @@ export class ComoEncomendar {
   protected onQuantidadeChange(sabor: string, event: Event): void {
     const input = event.target as HTMLInputElement;
     const numero = Number.parseInt(input.value, 10);
-    const valorValido = !Number.isNaN(numero) && numero > 0 ? numero : null;
+    const valorValido = !Number.isNaN(numero) && numero > 0 ? Math.min(numero, 9999) : null;
 
     this.quantidadesPorSabor.update((mapa) => ({
       ...mapa,
