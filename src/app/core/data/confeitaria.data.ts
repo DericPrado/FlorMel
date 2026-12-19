@@ -29,10 +29,10 @@ export const CONFEITARIA_INFO = {
             'Apaixonada pela confeitaria artesanal, Michele iniciou a Flor de Mel com o propósito de levar docinhos clássicos feitos com calma, ingredientes de qualidade e aquele sabor de afeto para cada celebração.',
     },
     contato: {
-        whatsappNumero: '', // Ex: '5534999999999' (somente dígitos)
+        whatsappNumero: '5534997407116', // Ex: '5534999999999' (somente dígitos)
         whatsappMensagem: 'Olá! Vim pelo site da Flor de Mel e gostaria de fazer uma encomenda de docinhos.',
-        instagram: 'https://www.instagram.com/flor_de_mel/',
-        instagramHandle: '@flor_de_mel',
+        instagram: 'https://www.instagram.com/flor_de_mel_artesanal',
+        instagramHandle: '@flor_de_mel_artesanal',
     },
     docinhos: [
         {
